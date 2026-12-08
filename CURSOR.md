@@ -14,9 +14,9 @@ El foco del producto es entender la evolución real del escalador, no solo regis
 
 ## Flujo IA
 
+- Claude → planificación, arquitectura, revisión de diffs y prompts para Cursor (X-007)
 - Cursor → implementación
-- Claude → refactors complejos / debugging profundo
-- ChatGPT → arquitectura, producto y validación
+- Alejandro → prueba en iPhone y commit
 - Engram → memoria persistente
 
 ## Reglas principales

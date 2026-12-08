@@ -99,14 +99,3 @@ Copyright © 2026 Alejandro Laso Gómez. All rights reserved.
 Alejandro Laso Gómez
 
 GitHub: @ben16dev
-
-## Feedback
-
-Estoy buscando escaladores que quieran probar la app y aportar feedback sobre:
-
-- experiencia de uso
-- métricas útiles
-- mejoras de producto
-- funcionalidades que echan de menos
-
-Las sugerencias e issues son bienvenidos.

@@ -2,7 +2,7 @@
 
 La arquitectura principal de Xkala está documentada en:
 
-`.cursor/rules/_shared/01-architecture.md`
+`.cursor/_shared/01-architecture.md`
 
 Este archivo raíz existe solo como referencia rápida para humanos y para facilitar la navegación del proyecto.
 
@@ -20,5 +20,5 @@ Este archivo raíz existe solo como referencia rápida para humanos y para facil
 
 Antes de tocar modelos, persistencia o relaciones SwiftData, revisar:
 
-- `.cursor/rules/_shared/02-domain-rules.md`
-- `.cursor/rules/_shared/03-swiftdata-safety.md`
+- `.cursor/_shared/02-domain-rules.md`
+- `.cursor/_shared/03-swiftdata-safety.md`

@@ -15,14 +15,12 @@ Uso:
 
 Actualizado: 2026-12-08
 
-- Versión: 1.0 (build 3) en TestFlight. Build 3 subido hacia 2026-09-09 → caducidad de 90 días inminente.
-- Siguiente release: 1.0 (build 4) con Vías en rocódromo (X-008, probado en iPhone). Pendiente: bump de build y subida a TestFlight.
-- Deuda documental detectada (no bloqueante):
-  - `ARCHITECTURE.md` y `IA/XKALA_CURSOR_USAGE.md` citan `.cursor/rules/_shared/`; la ruta real es `.cursor/_shared/`.
-  - `21-lightweight-ios.mdc` existe pero no está en la guía de uso.
-  - `02-domain-rules.md` mantiene la sección "Récords recientes", eliminada de Estadísticas en `d047bc5`. Verificar si algo (p. ej. badges) la usa antes de borrarla.
-  - `CURSOR.md` → "Flujo IA" sigue asignando arquitectura a ChatGPT (ver X-007).
-  - `README.md` tiene la sección "Feedback" duplicada.
+- Versión: 1.0 (build 4) subido a TestFlight el 2026-12-08, incluye Vías en rocódromo (X-008). Caduca el 2027-03-08 (90 días): renovar con un build nuevo antes.
+- Deuda documental pendiente (no bloqueante), fuera del repo en `IA/`:
+  - `IA/XKALA_CURSOR_USAGE.md` cita `.cursor/rules/_shared/`; la ruta real es `.cursor/_shared/`.
+  - `21-lightweight-ios.mdc` existe pero no está en `IA/XKALA_CURSOR_USAGE.md`.
+- Deuda cerrada el 2026-12-08: rutas `_shared` en `ARCHITECTURE.md`, sección "Récords" en `02-domain-rules.md` (sigue en uso por `latestStrictPersonalRecord`), "Flujo IA" de `CURSOR.md` (X-007), "Feedback" duplicado en `README.md`.
+- Pendiente de confirmar: motivo de X-004.
 
 ---
 
@@ -62,13 +60,13 @@ Estado: ACTIVA
 
 El contexto de Xkala vive en el repo (`CURSOR.md`, `.cursor/_shared/*`, `DECISIONS.md`). El Claude Project solo guarda referencias externas (p. ej. manual de entrenamiento) y no duplica reglas del repo.
 
-Estado: PROPUESTA (2026-12-08)
+Estado: ACTIVA (confirmada 2026-12-08)
 
 ### X-007 — Reparto de roles IA
 
 Claude planifica, decide arquitectura y revisa; Cursor implementa. Sustituye a ChatGPT en el rol de arquitectura/producto/validación descrito en `CURSOR.md`, en línea con D-019 y `CURSOR_WORKFLOW.md`.
 
-Estado: PROPUESTA (2026-12-08)
+Estado: ACTIVA (confirmada 2026-12-08)
 
 ### X-008 — Vías como tercera plantilla de rocódromo
 

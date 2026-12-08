@@ -85,7 +85,9 @@ Reglas:
 
 ---
 
-## Récords recientes
+## Récords (mejora estricta)
+
+El panel "Récords recientes" salió de Estadísticas (X-004). La definición sigue vigente para `ExerciseProgressCalculator.latestStrictPersonalRecord`.
 
 Definición:
 
