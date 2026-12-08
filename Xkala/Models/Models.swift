@@ -416,10 +416,19 @@ extension WorkoutEntry {
         return categoryKey == "travesia" || categoryKey == "travesias"
     }
 
+    /// Vía de rocódromo: grado en `climbIdentifier` (escala `RouteGradeScale`), intentos en el único set.
+    var isRoute: Bool {
+        if let kind = climbKindNormalized, kind == "route" { return true }
+        return exerciseNameNormalized == "via"
+    }
+
     // MARK: - Editores especiales (semántica centralizada; la vista no heurística inline)
 
     /// Misma semántica que `isBlock`: UI de bloque (identificador, color, intentos).
     var usesBlockEditor: Bool { isBlock }
+
+    /// Misma semántica que `isRoute`: UI de vía (grado, intentos).
+    var usesRouteEditor: Bool { isRoute }
 
     /// Misma semántica que `isTraverse`: UI de travesía (letra, intentos).
     var usesTraverseEditor: Bool { isTraverse }

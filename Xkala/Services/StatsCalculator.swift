@@ -55,23 +55,39 @@ enum StatsCalculator {
         )
     }
 
-    // MARK: - Escalada (bloques y travesías)
+    // MARK: - Escalada (bloques, travesías y vías)
 
     static func climbingStats(from workouts: [WorkoutDay]) -> ClimbingStatsSnapshot? {
         let entries = workouts.flatMap(\.entries)
-        let blockEntries = entries.filter(\.isBlock)
-        let traverseEntries = entries.filter(\.isTraverse)
+        // Una vía nunca cuenta como bloque ni travesía.
+        let routeEntries = entries.filter(\.isRoute)
+        let blockEntries = entries.filter { $0.isBlock && !$0.isRoute }
+        let traverseEntries = entries.filter { $0.isTraverse && !$0.isRoute }
 
         let blocksTotal = blockEntries.count
         let blocksSuccess = blockEntries.filter { $0.climbSuccess == true }.count
         let traversesTotal = traverseEntries.count
         let traversesSuccess = traverseEntries.filter { $0.climbSuccess == true }.count
 
+        let routesTotal = routeEntries.count
+        let sentRoutes = routeEntries.filter { $0.climbSuccess == true }
+        let routesSuccess = sentRoutes.count
+        let bestSentRouteGrade = sentRoutes
+            .compactMap { entry -> (rank: Int, grade: String)? in
+                guard let rank = RouteGradeScale.rank(of: entry.climbIdentifier) else { return nil }
+                return (rank, RouteGradeScale.scale[rank])
+            }
+            .max { $0.rank < $1.rank }?
+            .grade
+
         let snapshot = ClimbingStatsSnapshot(
             blocksTotal: blocksTotal,
             blocksSuccess: blocksSuccess,
             traversesTotal: traversesTotal,
-            traversesSuccess: traversesSuccess
+            traversesSuccess: traversesSuccess,
+            routesTotal: routesTotal,
+            routesSuccess: routesSuccess,
+            bestSentRouteGrade: bestSentRouteGrade
         )
         return snapshot.isEmpty ? nil : snapshot
     }

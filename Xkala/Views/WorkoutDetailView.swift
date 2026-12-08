@@ -571,13 +571,17 @@ private struct EntryCardContent: View {
                             .font(.system(.headline, design: .monospaced))
                     }
                     .foregroundStyle(.primary)
+                } else if entry.isRoute {
+                    Text(routeTitle)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
                 } else {
                     Text(entry.exercise.name)
                         .font(.headline)
                         .foregroundStyle(.primary)
                 }
 
-                if entry.isBlock || entry.isTraverse {
+                if entry.isBlock || entry.isTraverse || entry.isRoute {
                     Text("\(attemptsText) · \(statusText)")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -611,6 +615,12 @@ private struct EntryCardContent: View {
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let shown = id.isEmpty ? "—" : id
         return "Bloque \(shown)"
+    }
+
+    private var routeTitle: String {
+        let grade = (entry.climbIdentifier ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return "Vía \(grade.isEmpty ? "—" : grade)"
     }
 
     private var traverseIdentifier: String {

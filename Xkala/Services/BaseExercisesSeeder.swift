@@ -7,6 +7,7 @@ enum BaseExercisesSeeder {
     static func ensureBaseExercisesExist(context: ModelContext) async {
         ensureExercise(named: "Bloque", defaultCategory: "Boulder", context: context)
         ensureExercise(named: "Travesía", defaultCategory: "Travesía", context: context)
+        ensureExercise(named: "Vía", defaultCategory: "Vías", context: context)
     }
 
     @MainActor

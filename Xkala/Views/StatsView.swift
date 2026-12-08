@@ -233,28 +233,41 @@ private struct ClimbingStatsSection: View {
 
     private var showsBlocks: Bool { snapshot.blocksTotal > 0 }
     private var showsTraverses: Bool { snapshot.traversesTotal > 0 }
+    private var showsRoutes: Bool { snapshot.routesTotal > 0 }
 
-    private let columns = [
+    private let pairColumns = [
         GridItem(.flexible(), spacing: 12, alignment: .topLeading),
-        GridItem(.flexible(), spacing: 12, alignment: .topLeading)
+        GridItem(.flexible(), spacing: 12, alignment: .topLeading),
     ]
+
+    /// Una columna si solo hay bloques o solo travesías; dos si hay ambos.
+    private var blocksTraversesColumns: [GridItem] {
+        let topCount = [showsBlocks, showsTraverses].filter { $0 }.count
+        let count = topCount > 1 ? 2 : 1
+        return Array(repeating: pairColumns[0], count: count)
+    }
+
+    private var showsBlocksOrTraverses: Bool { showsBlocks || showsTraverses }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Bloques y Travesías")
+            Text("Bloques, travesías y vías")
                 .font(.headline)
                 .foregroundStyle(.primary)
 
-            Group {
-                if showsBlocks && showsTraverses {
-                    LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
-                        blocksSummary
-                        traversesSummary
+            VStack(alignment: .leading, spacing: 12) {
+                if showsBlocksOrTraverses {
+                    LazyVGrid(columns: blocksTraversesColumns, alignment: .leading, spacing: 12) {
+                        if showsBlocks { blocksSummary }
+                        if showsTraverses { traversesSummary }
                     }
-                } else if showsBlocks {
-                    blocksSummary
-                } else if showsTraverses {
-                    traversesSummary
+                }
+
+                if showsRoutes {
+                    if showsBlocksOrTraverses {
+                        Divider()
+                    }
+                    routesSummary
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -284,6 +297,34 @@ private struct ClimbingStatsSection: View {
             rateLabel: "Tasa éxito travesías",
             rateValue: snapshot.traverseSuccessRateText
         )
+    }
+
+    private var routesSummary: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Vías")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.primary)
+
+            LazyVGrid(columns: pairColumns, alignment: .leading, spacing: 12) {
+                ClimbingDisciplineMetric(
+                    label: "Vías realizadas",
+                    value: "\(snapshot.routesTotal)"
+                )
+                ClimbingDisciplineMetric(
+                    label: "Vías con éxito",
+                    value: "\(snapshot.routesSuccess)"
+                )
+                ClimbingDisciplineMetric(
+                    label: "Tasa éxito vías",
+                    value: snapshot.routeSuccessRateText ?? "—"
+                )
+                ClimbingDisciplineMetric(
+                    label: "Mejor grado",
+                    value: snapshot.bestSentRouteGrade ?? "—"
+                )
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

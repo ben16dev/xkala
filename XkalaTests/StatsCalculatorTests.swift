@@ -14,6 +14,7 @@ final class StatsCalculatorTests: XCTestCase {
         exercise: Exercise,
         isDone: Bool,
         climbKind: String? = nil,
+        climbIdentifier: String? = nil,
         climbSuccess: Bool? = nil
     ) -> WorkoutEntry {
         WorkoutEntry(
@@ -21,6 +22,7 @@ final class StatsCalculatorTests: XCTestCase {
             isDone: isDone,
             sets: [SetRecord(reps: 5)],
             climbKind: climbKind,
+            climbIdentifier: climbIdentifier,
             climbSuccess: climbSuccess
         )
     }
@@ -130,6 +132,62 @@ final class StatsCalculatorTests: XCTestCase {
         ])
 
         XCTAssertEqual(climbing?.blockSuccessRateText, "100%")
+        XCTAssertNil(climbing?.traverseSuccessRateText)
+    }
+
+    func test_climbingStats_routesAreSeparatedFromBlocksAndTraverses_withRateAndBestGrade() {
+        let route = makeExercise(name: "Vía", category: "Vías")
+        let routeSent6b = makeEntry(
+            exercise: route, isDone: true, climbIdentifier: "6b", climbSuccess: true
+        )
+        let routeSent7a = makeEntry(
+            exercise: route, isDone: true, climbIdentifier: "7a", climbSuccess: true
+        )
+        let routeFailed8a = makeEntry(
+            exercise: route, isDone: true, climbIdentifier: "8a", climbSuccess: false
+        )
+        let routeSentOutOfScale = makeEntry(
+            exercise: route, isDone: true, climbIdentifier: "9a", climbSuccess: true
+        )
+        let routeUnmarked = makeEntry(
+            exercise: route, isDone: false, climbIdentifier: "5", climbSuccess: nil
+        )
+        let block = makeEntry(
+            exercise: makeExercise(name: "Bloque", category: "Boulder"),
+            isDone: true,
+            climbKind: "block",
+            climbSuccess: true
+        )
+        let workouts = [
+            WorkoutDay(
+                date: day,
+                entries: [routeSent6b, routeSent7a, routeFailed8a, routeSentOutOfScale, routeUnmarked, block]
+            )
+        ]
+
+        let climbing = StatsCalculator.climbingStats(from: workouts)
+
+        XCTAssertEqual(climbing?.routesTotal, 5)
+        XCTAssertEqual(climbing?.routesSuccess, 3)
+        XCTAssertEqual(climbing?.routeSuccessRateText, "60%")
+        XCTAssertEqual(climbing?.bestSentRouteGrade, "7a")
+        XCTAssertEqual(climbing?.blocksTotal, 1)
+        XCTAssertEqual(climbing?.traversesTotal, 0)
+    }
+
+    func test_climbingStats_onlyRoutes_isNotEmptyAndHasNoBlockRates() {
+        let route = makeEntry(
+            exercise: makeExercise(name: "Vía", category: "Vías"),
+            isDone: true,
+            climbIdentifier: "6a",
+            climbSuccess: false
+        )
+        let climbing = StatsCalculator.climbingStats(from: [WorkoutDay(date: day, entries: [route])])
+
+        XCTAssertNotNil(climbing)
+        XCTAssertEqual(climbing?.routesTotal, 1)
+        XCTAssertNil(climbing?.bestSentRouteGrade)
+        XCTAssertNil(climbing?.blockSuccessRateText)
         XCTAssertNil(climbing?.traverseSuccessRateText)
     }
 

@@ -70,7 +70,7 @@ struct ExerciseDetailView: View {
                         }
                     }
 
-                    if entry.usesBlockEditor || entry.usesTraverseEditor {
+                    if entry.usesBlockEditor || entry.usesTraverseEditor || entry.usesRouteEditor {
                         Toggle(
                             "Completado con éxito",
                             isOn: Binding(
@@ -84,7 +84,7 @@ struct ExerciseDetailView: View {
                         )
                     }
 
-                    if !entry.usesBlockEditor && !entry.usesTraverseEditor {
+                    if !entry.usesBlockEditor && !entry.usesTraverseEditor && !entry.usesRouteEditor {
                         IntControlRow(
                             title: "Intensidad",
                             value: $entry.intensity,
@@ -124,6 +124,8 @@ struct ExerciseDetailView: View {
                         BlockEntryEditorView(entry: entry)
                     } else if entry.usesTraverseEditor {
                         TraverseEntryEditorView(entry: entry)
+                    } else if entry.usesRouteEditor {
+                        RouteEntryEditorView(entry: entry)
                     } else if entry.usesIntermittentHangboardEditor {
                         IntermittentHangboardEditorView(
                             workSeconds: Binding(
@@ -238,7 +240,7 @@ struct ExerciseDetailView: View {
                 Section("Resultados del Test") {
                     ExerciseTestSectionView(exercise: entry.exercise, snapshot: testSnapshot)
                 }
-            } else {
+            } else if !entry.isRoute {
                 Section("Progreso") {
                     ExerciseProgressSectionView(snapshot: progressSnapshot)
                 }
@@ -262,7 +264,7 @@ struct ExerciseDetailView: View {
         }
         .onChange(of: entry.isDone) { _, newValue in
             if newValue { triggerCompletionFeedback() }
-            if newValue && (entry.usesBlockEditor || entry.usesTraverseEditor) {
+            if newValue && (entry.usesBlockEditor || entry.usesTraverseEditor || entry.usesRouteEditor) {
                 evaluateBadgesAfterEntryChange(reason: .climbSuccess)
             }
         }
@@ -465,6 +467,68 @@ struct ExerciseDetailView: View {
                     .autocorrectionDisabled(true)
                     .textInputAutocapitalization(.characters)
                     .frame(maxWidth: .infinity, alignment: .leading)
+
+                IntControlRow(
+                    title: "Intentos",
+                    value: attemptsBinding,
+                    range: 0...200,
+                    step: 1
+                )
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private struct RouteEntryEditorView: View {
+        @Bindable var entry: WorkoutEntry
+
+        private var attemptsBinding: Binding<Int> {
+            Binding(
+                get: { entry.sets.first?.reps ?? 0 },
+                set: { newValue in
+                    if entry.sets.isEmpty { entry.sets.append(SetRecord.make(for: entry.exercise)) }
+                    entry.sets.first?.reps = newValue
+                    entry.sets.first?.seconds = nil
+                    entry.sets.first?.loadKg = nil
+                }
+            )
+        }
+
+        private var selectedGrade: String? {
+            let trimmed = entry.climbIdentifier?.trimmingCharacters(in: .whitespacesAndNewlines)
+            return (trimmed?.isEmpty ?? true) ? nil : trimmed
+        }
+
+        var body: some View {
+            VStack(spacing: 12) {
+                HStack {
+                    Text("Grado")
+                    Spacer()
+                    Menu {
+                        ForEach(RouteGradeScale.scale, id: \.self) { grade in
+                            Button {
+                                entry.climbIdentifier = grade
+                            } label: {
+                                if grade == selectedGrade {
+                                    Label(grade, systemImage: "checkmark")
+                                } else {
+                                    Text(grade)
+                                }
+                            }
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Text(selectedGrade ?? "Elegir")
+                                .font(.system(.body, design: .rounded))
+                            Image(systemName: "chevron.up.chevron.down")
+                                .font(.system(size: 12, weight: .semibold))
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(.thinMaterial)
+                        .clipShape(Capsule())
+                    }
+                }
 
                 IntControlRow(
                     title: "Intentos",
