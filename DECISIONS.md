@@ -16,10 +16,7 @@ Uso:
 Actualizado: 2026-12-08
 
 - Versión: 1.0 (build 4) subido a TestFlight el 2026-12-08, incluye Vías en rocódromo (X-008). Caduca el 2027-03-08 (90 días): renovar con un build nuevo antes.
-- Deuda documental pendiente (no bloqueante), fuera del repo en `IA/`:
-  - `IA/XKALA_CURSOR_USAGE.md` cita `.cursor/rules/_shared/`; la ruta real es `.cursor/_shared/`.
-  - `21-lightweight-ios.mdc` existe pero no está en `IA/XKALA_CURSOR_USAGE.md`.
-- Deuda cerrada el 2026-12-08: rutas `_shared` en `ARCHITECTURE.md`, sección "Récords" en `02-domain-rules.md` (sigue en uso por `latestStrictPersonalRecord`), "Flujo IA" de `CURSOR.md` (X-007), "Feedback" duplicado en `README.md`.
+- Deuda cerrada el 2026-12-08: rutas `_shared` en `ARCHITECTURE.md`, sección "Récords" en `02-domain-rules.md` (sigue en uso por `latestStrictPersonalRecord`), "Flujo IA" de `CURSOR.md` (X-007), "Feedback" duplicado en `README.md`, y `IA/XKALA_CURSOR_USAGE.md` (rutas `_shared` y regla `21-lightweight-ios.mdc`). Sin deuda documental abierta.
 - Pendiente de confirmar: motivo de X-004.
 
 ---
