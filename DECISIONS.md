@@ -13,9 +13,12 @@ Uso:
 
 ## Estado actual
 
-Actualizado: 2026-12-08
+Actualizado: 2026-12-14
 
-- Versión: 1.0 (build 4) subido a TestFlight el 2026-12-08, incluye Vías en rocódromo (X-008). Caduca el 2027-03-08 (90 días): renovar con un build nuevo antes.
+- Rumbo (X-009): app de uso personal. Instalación solo por Xcode. Sin nuevos builds de TestFlight.
+- Hecho: desplome en bloque/travesía/vía de rocódromo (X-010).
+- Siguiente: desplome en vías de sesión de cuerda (ClimbingRouteRecord), mascota única, histórico por capacidad (V5).
+- Congelado: Gamificación V2, radar/diagnóstico/recomendaciones (V6-V8), HealthKit, estética MEMO, generador de ejercicios.
 - Deuda cerrada el 2026-12-08: rutas `_shared` en `ARCHITECTURE.md`, sección "Récords" en `02-domain-rules.md` (sigue en uso por `latestStrictPersonalRecord`), "Flujo IA" de `CURSOR.md` (X-007), "Feedback" duplicado en `README.md`, y `IA/XKALA_CURSOR_USAGE.md` (rutas `_shared` y regla `21-lightweight-ios.mdc`). Sin deuda documental abierta.
 - Pendiente de confirmar: motivo de X-004.
 
@@ -70,3 +73,12 @@ Estado: ACTIVA (confirmada 2026-12-08)
 `Vía` es un ejercicio plantilla único (como Bloque/Travesía, X-003). 1 `WorkoutEntry` = 1 vía; grado francés en `climbIdentifier`, intentos en `SetRecord.reps`, éxito en `climbSuccess`. Sin cambios de modelo. Métricas (totales, tasa, mejor grado encadenado) siempre derivadas. Sin progreso por vía. Si se necesita nombre + grado: añadir `climbGrade` opcional (migración ligera).
 
 Estado: ACTIVA (2026-12-08, probada en iPhone)
+
+### X-009 — App de uso personal
+Xkala pasa a uso personal (un único usuario). Motivo: poco uso y ninguna valoración de testers externos en TestFlight. No se descarta distribuir en el futuro. Instalación desde Xcode (cuenta de pago: firma de 1 año). Baja de prioridad: onboarding, feedback de testers, ampliar chapas y mascota. Sin cambios: prioridades de datos, backup JSON (sube de prioridad: exportar antes de cada instalación con cambio de modelo), tests de calculadores, `ExerciseCatalog.renameMap`, `AvatarMoodResolver` (lo usa Estadísticas) y `EarnedBadge`.
+Estado: ACTIVA (2026-12-14)
+
+### X-010 — Desplome opcional
+`WorkoutEntry.climbOverhangDegrees: Int?`. Se mide desde la vertical: 0° = vertical, positivo = desplome hacia el escalador, negativo = placa, 90° = techo horizontal. Rango -15…90 en pasos de 5, definido en `OverhangScale` (ampliable). nil = sin indicar. Migración ligera; backup V2 con campo opcional. Aplica a bloque, travesía y vía de rocódromo. Las vías de sesión de cuerda (`ClimbingRouteRecord`) irán en otra tarea.
+Referencia de dominio (sin lógica en código): placa <0, vertical 0, ligero 5-20, pronunciado 25-45 (MoonBoard 40°), gran desplome 50-80, techo 90.
+Estado: ACTIVA (2026-12-14, probada en iPhone)

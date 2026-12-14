@@ -28,9 +28,7 @@ Próximas líneas de trabajo:
 
 - métricas avanzadas de progreso
 - evolución histórica
-- tests de rendimiento
 - exportación e importación de datos
-- planificación de entrenamiento
 - análisis específico para escalada
 
 ## Modelo de datos
@@ -59,30 +57,9 @@ Exercise
 
 ## Estado del proyecto
 
-Proyecto personal en desarrollo activo.
+Proyecto personal en desarrollo activo, de uso personal, instalado desde Xcode.
 
-Xkala se encuentra actualmente en fase de beta privada mediante TestFlight.
-
-La app ya se utiliza y valida en dispositivo real, con soporte de exportación/importación de datos para preservar el histórico durante la evolución del proyecto.
-
-## Testing en iPhone
-
-Xkala se distribuye actualmente de forma privada mediante TestFlight a un grupo reducido de testers.
-
-Para probarla es necesario recibir una invitación del desarrollador e instalar la app TestFlight en el iPhone.
-
-También puede ejecutarse localmente desde Xcode clonando el repositorio, aunque esta vía está pensada solo para revisión técnica o desarrollo.
-
-## Feedback
-
-Estoy buscando escaladores que quieran probar la app y aportar feedback sobre:
-
-- experiencia de uso
-- métricas útiles
-- mejoras de producto
-- funcionalidades que echan de menos
-
-Las sugerencias e issues son bienvenidos.
+La app se utiliza y valida en dispositivo real, con soporte de exportación/importación de datos para preservar el histórico durante la evolución del proyecto.
 
 ## License
 
