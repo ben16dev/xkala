@@ -82,6 +82,7 @@ struct WorkoutEntryBackupDTO: Codable {
     var climbIdentifier: String?
     var climbGradeColor: String?
     var climbSuccess: Bool?
+    var climbOverhangDegrees: Int?
     var sets: [SetRecordBackupDTO]
 }
 

@@ -225,6 +225,7 @@ enum XkalaBackupService {
             climbIdentifier: entry.climbIdentifier,
             climbGradeColor: entry.climbGradeColor,
             climbSuccess: entry.climbSuccess,
+            climbOverhangDegrees: entry.climbOverhangDegrees,
             sets: entry.sets.map(mapSetRecord)
         )
     }
@@ -335,7 +336,8 @@ enum XkalaBackupService {
                 climbKind: entryDTO.climbKind,
                 climbIdentifier: entryDTO.climbIdentifier,
                 climbGradeColor: entryDTO.climbGradeColor,
-                climbSuccess: entryDTO.climbSuccess
+                climbSuccess: entryDTO.climbSuccess,
+                climbOverhangDegrees: entryDTO.climbOverhangDegrees
             )
             context.insert(entry)
 

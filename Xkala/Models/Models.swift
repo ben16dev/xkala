@@ -373,6 +373,8 @@ final class WorkoutEntry {
     /// `nil` = sin marcar todavía.  `true` = encadenado/completado con éxito.  `false` = intentado sin completar.
     /// Solo relevante cuando `isBlock || isTraverse`.
     var climbSuccess: Bool?
+    /// Inclinación de la pared desde la vertical (escala `OverhangScale`); relevante en bloque, travesía y vía.
+    var climbOverhangDegrees: Int?
 
     @Relationship(deleteRule: .cascade)
     var sets: [SetRecord]
@@ -386,7 +388,8 @@ final class WorkoutEntry {
         climbKind: String? = nil,
         climbIdentifier: String? = nil,
         climbGradeColor: String? = nil,
-        climbSuccess: Bool? = nil
+        climbSuccess: Bool? = nil,
+        climbOverhangDegrees: Int? = nil
     ) {
         self.exercise = exercise
         self.intensity = intensity
@@ -397,6 +400,7 @@ final class WorkoutEntry {
         self.climbIdentifier = climbIdentifier
         self.climbGradeColor = climbGradeColor
         self.climbSuccess = climbSuccess
+        self.climbOverhangDegrees = climbOverhangDegrees
     }
 }
 

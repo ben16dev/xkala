@@ -356,6 +356,51 @@ struct ExerciseDetailView: View {
 
     // MARK: - Bloques / Travesías editors
 
+    private struct ClimbOverhangMenuRow: View {
+        @Binding var degrees: Int?
+
+        var body: some View {
+            HStack {
+                Text("Desplome")
+                Spacer()
+                Menu {
+                    Button {
+                        degrees = nil
+                    } label: {
+                        if degrees == nil {
+                            Label("Sin indicar", systemImage: "checkmark")
+                        } else {
+                            Text("Sin indicar")
+                        }
+                    }
+                    ForEach(OverhangScale.values, id: \.self) { value in
+                        Button {
+                            degrees = value
+                        } label: {
+                            let label = OverhangScale.label(for: value)
+                            if degrees == value {
+                                Label(label, systemImage: "checkmark")
+                            } else {
+                                Text(label)
+                            }
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        Text(degrees.map { OverhangScale.label(for: $0) } ?? "Sin indicar")
+                            .font(.system(.body, design: .rounded))
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.system(size: 12, weight: .semibold))
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(.thinMaterial)
+                    .clipShape(Capsule())
+                }
+            }
+        }
+    }
+
     private struct BlockEntryEditorView: View {
         @Bindable var entry: WorkoutEntry
 
@@ -415,6 +460,8 @@ struct ExerciseDetailView: View {
                     }
                 }
 
+                ClimbOverhangMenuRow(degrees: $entry.climbOverhangDegrees)
+
                 IntControlRow(
                     title: "Intentos",
                     value: attemptsBinding,
@@ -467,6 +514,8 @@ struct ExerciseDetailView: View {
                     .autocorrectionDisabled(true)
                     .textInputAutocapitalization(.characters)
                     .frame(maxWidth: .infinity, alignment: .leading)
+
+                ClimbOverhangMenuRow(degrees: $entry.climbOverhangDegrees)
 
                 IntControlRow(
                     title: "Intentos",
@@ -529,6 +578,8 @@ struct ExerciseDetailView: View {
                         .clipShape(Capsule())
                     }
                 }
+
+                ClimbOverhangMenuRow(degrees: $entry.climbOverhangDegrees)
 
                 IntControlRow(
                     title: "Intentos",

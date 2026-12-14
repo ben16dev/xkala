@@ -582,7 +582,7 @@ private struct EntryCardContent: View {
                 }
 
                 if entry.isBlock || entry.isTraverse || entry.isRoute {
-                    Text("\(attemptsText) · \(statusText)")
+                    Text(climbSummarySecondaryText)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else {
@@ -603,6 +603,14 @@ private struct EntryCardContent: View {
     private var attemptsText: String {
         let attempts = entry.sets.first?.reps ?? 0
         return "\(attempts) intentos"
+    }
+
+    private var climbSummarySecondaryText: String {
+        var line = "\(attemptsText) · \(statusText)"
+        if let degrees = entry.climbOverhangDegrees {
+            line += " · \(OverhangScale.label(for: degrees))"
+        }
+        return line
     }
 
     private var statusText: String {
