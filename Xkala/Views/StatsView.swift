@@ -412,11 +412,16 @@ private struct CurrentTestStateSection: View {
             VStack(alignment: .leading, spacing: 14) {
                 ForEach(snapshot.orderedCapacities, id: \.self) { capacity in
                     if let result = snapshot.resultsByCapacity[capacity] {
-                        TestCapacityRow(
-                            capacity: capacity.displayName,
-                            result: result.resultText,
-                            age: result.ageText()
-                        )
+                        NavigationLink {
+                            CapacityTestHistoryView(capacity: capacity)
+                        } label: {
+                            TestCapacityRow(
+                                capacity: capacity.displayName,
+                                result: result.resultText,
+                                age: result.ageText()
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
             }
