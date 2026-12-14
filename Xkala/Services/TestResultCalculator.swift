@@ -12,6 +12,46 @@ struct TestResultCalculator {
 
     // MARK: - Public API
 
+    /// Sesiones válidas del ejercicio test (entradas `isDone` con al menos un set válido).
+    /// Orden: fecha ascendente; en empate de fecha, `order` (recorrido estable de entradas).
+    static func sessions(for exercise: Exercise, in workouts: [WorkoutDay]) -> [TestExerciseSession] {
+        let mode = exercise.modeEnum
+        let loadAllowed = exercise.loadAllowed
+        let isIntermittent = exercise.isIntermittentHangboardExercise
+
+        let built = buildSessions(
+            for: exercise,
+            mode: mode,
+            loadAllowed: loadAllowed,
+            isIntermittent: isIntermittent,
+            in: workouts
+        )
+
+        let mapped = built.map { session in
+            TestExerciseSession(
+                workoutDate: session.workoutDate,
+                resultText: formatResult(
+                    session.bestSet,
+                    mode: mode,
+                    loadAllowed: loadAllowed,
+                    isIntermittent: isIntermittent
+                ),
+                chartValue: chartScalar(
+                    session.bestSet,
+                    mode: mode,
+                    loadAllowed: loadAllowed,
+                    isIntermittent: isIntermittent
+                ),
+                order: session.order
+            )
+        }
+
+        return mapped.sorted { a, b in
+            if a.workoutDate != b.workoutDate { return a.workoutDate < b.workoutDate }
+            return a.order < b.order
+        }
+    }
+
     static func snapshot(for entry: WorkoutEntry, in workouts: [WorkoutDay]) -> ExerciseTestSnapshot {
         let exercise = entry.exercise
         let mode = exercise.modeEnum
@@ -68,6 +108,7 @@ struct TestResultCalculator {
     private struct TestSession {
         let workoutDate: Date
         let bestSet: TestSet
+        let order: Int
     }
 
     private static func buildSessions(
@@ -79,16 +120,20 @@ struct TestResultCalculator {
     ) -> [TestSession] {
         let sorted = workouts.sorted { $0.date > $1.date }
         var sessions: [TestSession] = []
+        var nextOrder = 0
 
         for workout in sorted {
             for entry in workout.entries {
+                let order = nextOrder
+                nextOrder += 1
+
                 guard entry.isDone else { continue }
                 guard isSameExercise(entry, exercise: exercise) else { continue }
                 guard let best = bestSetInEntry(
                     entry, mode: mode, loadAllowed: loadAllowed, isIntermittent: isIntermittent
                 ) else { continue }
 
-                sessions.append(TestSession(workoutDate: workout.date, bestSet: best))
+                sessions.append(TestSession(workoutDate: workout.date, bestSet: best, order: order))
             }
         }
 
@@ -255,6 +300,32 @@ struct TestResultCalculator {
             return ("\(sign) \(secsDiff > 0 ? "+" : "")\(secsDiff) s", secsDiff > 0)
         }
         return ("→ Sin cambio", false)
+    }
+
+    // MARK: - Chart scalar (misma prioridad que `isGreater`)
+
+    private static func chartScalar(
+        _ set: TestSet,
+        mode: ExerciseMode,
+        loadAllowed: Bool,
+        isIntermittent: Bool
+    ) -> Double {
+        if isIntermittent {
+            if loadAllowed, let load = set.loadKg, abs(load) > 0.0001 {
+                return load
+            }
+            return Double(set.reps ?? 0)
+        }
+        if loadAllowed {
+            let load = set.loadKg ?? 0
+            if abs(load) > 0.0001 { return load }
+        }
+        switch mode {
+        case .reps:
+            return Double(set.reps ?? 0)
+        case .seconds:
+            return Double(set.seconds ?? 0)
+        }
     }
 
     // MARK: - Formatting
