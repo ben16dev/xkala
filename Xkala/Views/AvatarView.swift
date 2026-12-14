@@ -4,14 +4,10 @@ struct AvatarView: View {
     private let mood: AvatarMood
     private let size: CGFloat
 
-    @AppStorage("selectedAvatarKind") private var selectedAvatarKindRawValue = AvatarKind.salamander.rawValue
-
-    private var selectedAvatarKind: AvatarKind {
-        AvatarKind(rawValue: selectedAvatarKindRawValue) ?? .salamander
-    }
+    private static let avatarKind = AvatarKind.chimp
 
     private var resolvedAssetName: String {
-        selectedAvatarKind.assetName(for: mood)
+        Self.avatarKind.assetName(for: mood)
     }
 
     init(size: CGFloat = 48, mood: AvatarMood = .idle) {
@@ -55,8 +51,8 @@ struct AvatarView: View {
             .renderingMode(.original)
             .resizable()
             .scaledToFit()
-            .scaleEffect(selectedAvatarKind.imageScale * 1.12 * breatheScale)
-            .offset(y: selectedAvatarKind.imageYOffset * size)
+            .scaleEffect(Self.avatarKind.imageScale * 1.12 * breatheScale)
+            .offset(y: Self.avatarKind.imageYOffset * size)
             .frame(width: size, height: size)
             .clipped()
             .shadow(color: glowColor, radius: glowRadius)

@@ -56,8 +56,6 @@ private struct UserProfileFormContent: View {
     @Query(sort: \EarnedBadge.earnedAt, order: .reverse) private var earnedBadges: [EarnedBadge]
     @State private var moodRefreshDate = Date()
     @State private var showBirthDateSheet = false
-    @State private var showingAvatarPicker = false
-    @AppStorage("selectedAvatarKind") private var selectedAvatarKindRawValue = AvatarKind.salamander.rawValue
     @FocusState private var focusedField: ProfileField?
 
     /// Identificador de los campos editables de la tarjeta para `@FocusState` único.
@@ -117,7 +115,7 @@ private struct UserProfileFormContent: View {
         let avatarContainerSize: CGFloat = 220
         /// Glow interior escalado desde el layout anterior (132 @ contenedor 176).
         let innerGlowDiameter: CGFloat = 132 * (avatarContainerSize / 176)
-        return ZStack(alignment: .topTrailing) {
+        return ZStack {
             ZStack {
                 Circle()
                     .fill(
@@ -149,38 +147,12 @@ private struct UserProfileFormContent: View {
                 }
                 .frame(width: avatarContainerSize, height: avatarContainerSize)
             }
-
-            Button {
-                showingAvatarPicker = true
-            } label: {
-                Image(systemName: "gearshape.fill")
-                    .font(.system(size: 15, weight: .semibold))
-                    .symbolRenderingMode(.monochrome)
-                    .foregroundStyle(Color.primary.opacity(0.72))
-                    .frame(width: 34, height: 34)
-                    .background(.ultraThinMaterial, in: Circle())
-                    .overlay {
-                        Circle().strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5)
-                    }
-            }
-            .buttonStyle(.plain)
-            .padding(.top, 4)
-            .padding(.trailing, 8)
-            .accessibilityLabel("Elegir avatar")
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 12)
         .padding(.bottom, 24)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Avatar de perfil")
-        .confirmationDialog("Elegir avatar", isPresented: $showingAvatarPicker, titleVisibility: .visible) {
-            ForEach(AvatarKind.allCases) { avatar in
-                Button(avatar.displayName) {
-                    selectedAvatarKindRawValue = avatar.rawValue
-                }
-            }
-            Button("Cancelar", role: .cancel) {}
-        }
     }
 
     private var profileInfoCard: some View {
