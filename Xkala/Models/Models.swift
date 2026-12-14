@@ -252,15 +252,18 @@ final class ClimbingRouteRecord {
     var name: String = ""
     var grade: String = ""
     var isSent: Bool = false
+    var overhangDegrees: Int?
 
     init(
         name: String = "",
         grade: String = "",
-        isSent: Bool = false
+        isSent: Bool = false,
+        overhangDegrees: Int? = nil
     ) {
         self.name = name
         self.grade = grade
         self.isSent = isSent
+        self.overhangDegrees = overhangDegrees
     }
 }
 

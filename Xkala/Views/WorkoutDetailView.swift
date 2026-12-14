@@ -499,33 +499,75 @@ private struct ClimbingRouteRowView: View {
     let onDelete: () -> Void
 
     var body: some View {
-        HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 10) {
+                Button {
+                    route.isSent.toggle()
+                    try? context.save()
+                } label: {
+                    Image(systemName: route.isSent ? "checkmark.circle.fill" : "circle")
+                        .font(.system(size: 22))
+                        .foregroundStyle(route.isSent ? XkalaTheme.mint : .secondary)
+                }
+                .buttonStyle(.plain)
+
+                TextField("Nombre vía", text: nameBinding)
+                    .font(.subheadline)
+
+                TextField("Grado", text: gradeBinding)
+                    .font(.subheadline.monospaced())
+                    .multilineTextAlignment(.trailing)
+                    .frame(maxWidth: 72)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled(true)
+
+                Button(action: onDelete) {
+                    Image(systemName: "trash")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+            }
+
+            overhangMenu
+                .padding(.leading, 32)
+        }
+    }
+
+    private var overhangMenu: some View {
+        Menu {
             Button {
-                route.isSent.toggle()
+                route.overhangDegrees = nil
                 try? context.save()
             } label: {
-                Image(systemName: route.isSent ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 22))
-                    .foregroundStyle(route.isSent ? XkalaTheme.mint : .secondary)
+                if route.overhangDegrees == nil {
+                    Label("Sin indicar", systemImage: "checkmark")
+                } else {
+                    Text("Sin indicar")
+                }
             }
-            .buttonStyle(.plain)
-
-            TextField("Nombre vía", text: nameBinding)
-                .font(.subheadline)
-
-            TextField("Grado", text: gradeBinding)
-                .font(.subheadline.monospaced())
-                .multilineTextAlignment(.trailing)
-                .frame(maxWidth: 72)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled(true)
-
-            Button(action: onDelete) {
-                Image(systemName: "trash")
-                    .font(.subheadline)
+            ForEach(OverhangScale.values, id: \.self) { value in
+                Button {
+                    route.overhangDegrees = value
+                    try? context.save()
+                } label: {
+                    let label = OverhangScale.label(for: value)
+                    if route.overhangDegrees == value {
+                        Label(label, systemImage: "checkmark")
+                    } else {
+                        Text(label)
+                    }
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(route.overhangDegrees.map { OverhangScale.label(for: $0) } ?? "Sin indicar")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.system(size: 10, weight: .semibold))
                     .foregroundStyle(.secondary)
             }
-            .buttonStyle(.plain)
         }
     }
 

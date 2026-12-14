@@ -69,6 +69,7 @@ struct ClimbingRouteRecordBackupDTO: Codable {
     var name: String
     var grade: String
     var isSent: Bool
+    var overhangDegrees: Int?
 }
 
 // MARK: - Entry / Set

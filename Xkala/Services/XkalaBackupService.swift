@@ -211,7 +211,8 @@ enum XkalaBackupService {
         ClimbingRouteRecordBackupDTO(
             name: route.name,
             grade: route.grade,
-            isSent: route.isSent
+            isSent: route.isSent,
+            overhangDegrees: route.overhangDegrees
         )
     }
 
@@ -291,7 +292,8 @@ enum XkalaBackupService {
                 let route = ClimbingRouteRecord(
                     name: routeDTO.name,
                     grade: routeDTO.grade,
-                    isSent: routeDTO.isSent
+                    isSent: routeDTO.isSent,
+                    overhangDegrees: routeDTO.overhangDegrees
                 )
                 context.insert(route)
                 climbingData?.routes.append(route)
