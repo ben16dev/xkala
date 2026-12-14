@@ -16,8 +16,8 @@ Uso:
 Actualizado: 2026-12-14
 
 - Rumbo (X-009): app de uso personal. Instalación solo por Xcode. Sin nuevos builds de TestFlight.
-- Hecho: desplome en bloque/travesía/vía de rocódromo (X-010).
-- Siguiente: desplome en vías de sesión de cuerda (ClimbingRouteRecord), mascota única, histórico por capacidad (V5).
+- Hecho: desplome en bloque, travesía, vía de rocódromo y vía de sesión de cuerda (X-010).
+- Siguiente: mascota única, histórico por capacidad (V5).
 - Congelado: Gamificación V2, radar/diagnóstico/recomendaciones (V6-V8), HealthKit, estética MEMO, generador de ejercicios.
 - Deuda cerrada el 2026-12-08: rutas `_shared` en `ARCHITECTURE.md`, sección "Récords" en `02-domain-rules.md` (sigue en uso por `latestStrictPersonalRecord`), "Flujo IA" de `CURSOR.md` (X-007), "Feedback" duplicado en `README.md`, y `IA/XKALA_CURSOR_USAGE.md` (rutas `_shared` y regla `21-lightweight-ios.mdc`). Sin deuda documental abierta.
 - Pendiente de confirmar: motivo de X-004.
@@ -79,6 +79,6 @@ Xkala pasa a uso personal (un único usuario). Motivo: poco uso y ninguna valora
 Estado: ACTIVA (2026-12-14)
 
 ### X-010 — Desplome opcional
-`WorkoutEntry.climbOverhangDegrees: Int?`. Se mide desde la vertical: 0° = vertical, positivo = desplome hacia el escalador, negativo = placa, 90° = techo horizontal. Rango -15…90 en pasos de 5, definido en `OverhangScale` (ampliable). nil = sin indicar. Migración ligera; backup V2 con campo opcional. Aplica a bloque, travesía y vía de rocódromo. Las vías de sesión de cuerda (`ClimbingRouteRecord`) irán en otra tarea.
+`WorkoutEntry.climbOverhangDegrees: Int?`. Se mide desde la vertical: 0° = vertical, positivo = desplome hacia el escalador, negativo = placa, 90° = techo horizontal. Rango -15…90 en pasos de 5, definido en `OverhangScale` (ampliable). nil = sin indicar. Migración ligera; backup V2 con campo opcional. Aplica a bloque, travesía, vía de rocódromo y vía de sesión de cuerda. En vías de sesión de cuerda se guarda en `ClimbingRouteRecord.overhangDegrees: Int?` (mismo criterio, misma escala).
 Referencia de dominio (sin lógica en código): placa <0, vertical 0, ligero 5-20, pronunciado 25-45 (MoonBoard 40°), gran desplome 50-80, techo 90.
 Estado: ACTIVA (2026-12-14, probada en iPhone)
